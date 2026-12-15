@@ -1,0 +1,15 @@
+# C4 Creations website (first draft)
+
+Static, dependency-free site for C4 Creations Custom Patches. Open `index.html` or deploy the folder as-is on Vercel (framework preset: Other, no build command, output directory: `.`).
+
+## Structure
+- `index.html`: all pages as hash-routed views (`#home`, `#patches`, `#industries`, `#picker`, `#quote`, `#about`)
+- `assets/style.css`: brand theme (red, white and black gradients), layout and animations
+- `assets/app.js`: content data, patch illustrations (inline SVG), logo loader, AI patch picker, multi-step quote funnel
+- `assets/logo.webp`, favicons: made from the client's badge
+
+## Placeholder content to replace before launch
+- Stats, star rating, testimonials, client logos and UGC videos are marked "Sample" on the page
+- Contact details in the footer (WhatsApp number, email)
+- Offer details to confirm with the client: free proof, low minimums, rush option, worldwide shipping, Pantone matching, facility capabilities
+- The quote form and patch picker run in the browser only and send nothing. Connect the form to email, WhatsApp or a CRM before launch.

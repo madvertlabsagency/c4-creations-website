@@ -124,15 +124,15 @@ ART.kc_emb = () => `${KRING}<g filter="url(#f-raise)">
     <rect x="66" y="54" width="68" height="140" rx="6" fill="#f1f1f3"/><rect x="66" y="54" width="68" height="140" rx="6" fill="url(#tex-stitch)"/>
     <rect x="72" y="60" width="56" height="128" rx="3" fill="url(#g-red)"/><rect x="72" y="60" width="56" height="128" rx="3" fill="url(#tex-stitch)"/>
     <circle cx="100" cy="70" r="5" fill="#0b0b0d" stroke="#fff" stroke-width="2"/>
-    <text transform="translate(108 130) rotate(-90)" text-anchor="middle" font-family="Kanit,sans-serif" font-style="italic" font-weight="900" font-size="20" fill="#fff">C4 CREATIONS</text>
+    <text transform="translate(105.5 132) rotate(-90)" text-anchor="middle" font-family="Kanit,sans-serif" font-style="italic" font-weight="900" font-size="14.5" fill="#fff">C4 CREATIONS</text>
   </g>`;
 ART.kc_woven = () => `${KRING}<g filter="url(#f-raise)">
     <rect x="70" y="56" width="60" height="136" rx="4" fill="#121214"/><rect x="70" y="56" width="60" height="136" rx="4" fill="url(#tex-weave)"/>
     <rect x="74" y="60" width="52" height="128" rx="2" fill="none" stroke="#e3141b" stroke-width="2"/>
     <circle cx="100" cy="70" r="5" fill="#0b0b0d" stroke="url(#g-silver)" stroke-width="2"/>
-    ${T(100, 118, 34, 'C4', 'url(#g-silver)')}
-    <text transform="translate(104 156) rotate(-90)" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="8" letter-spacing="2" fill="#fff">CREATIONS</text>
-    <path d="M80 172h40M80 178h40" stroke="#e3141b" stroke-width="2"/>
+    ${T(100, 106, 30, 'C4', 'url(#g-silver)')}
+    <text transform="translate(103 144) rotate(-90)" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="7" letter-spacing="1.5" fill="#fff">CREATIONS</text>
+    <path d="M80 176h40M80 182h40" stroke="#e3141b" stroke-width="2"/>
   </g>`;
 ART.keychain = ART.kc_pvc;
 const art = k => `<svg viewBox="0 0 200 200" role="img" aria-label="${esc(String(k).startsWith('kc_') || k === 'keychain' ? 'keychain' : k + ' patch')} illustration">${(ART[k] || ART.embroidered)()}</svg>`;

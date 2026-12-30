@@ -110,7 +110,32 @@ const ART = {
     <polygon points="${star(100, 160, 22, 9)}" fill="url(#g-silver)"/>
   </g>`
 };
-const art = k => `<svg viewBox="0 0 200 200" role="img" aria-label="${esc(k)} patch illustration">${(ART[k] || ART.embroidered)()}</svg>`;
+/* keychain art: ring + link + body */
+const KRING = `<circle cx="100" cy="24" r="17" fill="none" stroke="url(#g-silver)" stroke-width="5"/><circle cx="100" cy="24" r="17" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="1"/>
+  <rect x="94" y="38" width="12" height="20" rx="6" fill="none" stroke="url(#g-silver)" stroke-width="4"/>`;
+ART.kc_pvc = () => `${KRING}<g filter="url(#f-raise)">
+    <rect x="46" y="56" width="108" height="132" rx="30" fill="#e3141b"/><rect x="46" y="56" width="108" height="132" rx="30" fill="url(#g-gloss)" opacity=".5"/>
+    <rect x="54" y="64" width="92" height="116" rx="24" fill="url(#g-pvc)"/>
+    <circle cx="100" cy="70" r="6" fill="#0b0b0d" stroke="url(#g-silver)" stroke-width="2"/>
+    ${[3, 2, 1].map(i => T(100 + i * .7, 136 + i, 54, 'C4', '#5a0408')).join('')}${T(100, 136, 54, 'C4', 'url(#g-red)')}
+    <text x="100" y="160" text-anchor="middle" font-family="Kanit,sans-serif" font-weight="700" font-size="11" letter-spacing="1" fill="#fff">CREATIONS</text>
+  </g>`;
+ART.kc_emb = () => `${KRING}<g filter="url(#f-raise)">
+    <rect x="66" y="54" width="68" height="140" rx="6" fill="#f1f1f3"/><rect x="66" y="54" width="68" height="140" rx="6" fill="url(#tex-stitch)"/>
+    <rect x="72" y="60" width="56" height="128" rx="3" fill="url(#g-red)"/><rect x="72" y="60" width="56" height="128" rx="3" fill="url(#tex-stitch)"/>
+    <circle cx="100" cy="70" r="5" fill="#0b0b0d" stroke="#fff" stroke-width="2"/>
+    <text transform="translate(108 130) rotate(-90)" text-anchor="middle" font-family="Kanit,sans-serif" font-style="italic" font-weight="900" font-size="20" fill="#fff">C4 CREATIONS</text>
+  </g>`;
+ART.kc_woven = () => `${KRING}<g filter="url(#f-raise)">
+    <rect x="70" y="56" width="60" height="136" rx="4" fill="#121214"/><rect x="70" y="56" width="60" height="136" rx="4" fill="url(#tex-weave)"/>
+    <rect x="74" y="60" width="52" height="128" rx="2" fill="none" stroke="#e3141b" stroke-width="2"/>
+    <circle cx="100" cy="70" r="5" fill="#0b0b0d" stroke="url(#g-silver)" stroke-width="2"/>
+    ${T(100, 118, 34, 'C4', 'url(#g-silver)')}
+    <text transform="translate(104 156) rotate(-90)" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="8" letter-spacing="2" fill="#fff">CREATIONS</text>
+    <path d="M80 172h40M80 178h40" stroke="#e3141b" stroke-width="2"/>
+  </g>`;
+ART.keychain = ART.kc_pvc;
+const art = k => `<svg viewBox="0 0 200 200" role="img" aria-label="${esc(String(k).startsWith('kc_') || k === 'keychain' ? 'keychain' : k + ' patch')} illustration">${(ART[k] || ART.embroidered)()}</svg>`;
 const fillArt = (root = document) => $$('[data-patch]', root).forEach(el => { if (!el.dataset.done) { el.innerHTML = art(el.dataset.patch); el.dataset.done = 1; } });
 
 /* ---------------- icons ---------------- */
@@ -167,6 +192,13 @@ const TYPES = [
   { k: 'puff', n: '3D puff embroidery', s: '3D puff', d: 'Foam-backed stitching that rises off the garment. A bold, raised statement for caps and streetwear.', best: 'Caps, streetwear, fashion drops', detail: 40, dur: 80, tex: 100, min: 'Bold letters only', finish: 'Raised, sculpted', pros: ['Raised letters that stand out on caps', 'On-trend look for fashion and streetwear'] }
 ];
 const TMAP = Object.fromEntries(TYPES.map(t => [t.k, t]));
+const KEYS = [
+  { k: 'kc_pvc', n: 'PVC keychains', s: 'PVC', tag: 'Waterproof', d: 'Soft, flexible rubber moulded in raised 3D layers. Waterproof, bright and tough enough for daily keys, bags and gear.', best: 'Brand merch, giveaways, tactical, kids', pros: ['Raised 3D logo in your exact colours', 'Waterproof and nearly indestructible'] },
+  { k: 'kc_emb', n: 'Embroidered keychains', s: 'Embroidered', tag: 'Classic', d: 'Stitched fabric tags with a clean wrapped edge, like the classic flight tag strap. Textured, light and made to last.', best: 'Aviation, clubs, teams, events', pros: ['Your design on one side or both', 'Textured stitched look people love to carry'] },
+  { k: 'kc_woven', n: 'Woven keychains', s: 'Woven', d: 'Fine woven threads for small text and sharp logos on a thin, flat strap. Clean, light and premium.', best: 'Fashion labels, corporate gifts, fine logos', pros: ['Crisp small text and fine lines', 'Thin, soft and flexible strap'] }
+];
+TMAP.keychain = { k: 'keychain', n: 'Custom keychains', s: 'Keychain' };
+const KUSES = [['case', 'Brand merch and giveaways'], ['plane', 'Aviation and flight crews'], ['ball', 'Sports teams and clubs'], ['ticket', 'Events and conventions'], ['star', 'Corporate and client gifts'], ['globe', 'Retail and souvenirs']];
 
 const INDS = [
   { k: 'military', ic: 'shield', n: 'Military and defence', d: 'Unit insignia, rank, name tapes and morale patches built for field wear.', b: 'PVC, embroidered, bullion' },
@@ -265,7 +297,19 @@ $('#typeDetails').innerHTML = TYPES.map(t => `<article class="tdet" id="t-${t.k}
     <div class="meter"><span>Texture</span><i style="--w:${t.tex}%"></i></div>
     <p style="margin-top:22px"><a class="btn btn-red" href="#quote" data-settype="${t.k}">Quote ${t.s.toLowerCase()} patches</a></p>
   </div></article>`).join('');
-$('#footTypes').innerHTML = TYPES.slice(0, 6).map(t => `<li><a href="#t-${t.k}">${t.n}</a></li>`).join('');
+$('#footTypes').innerHTML = TYPES.slice(0, 6).map(t => `<li><a href="#t-${t.k}">${t.n}</a></li>`).join('') + `<li><a href="#keychains">Custom keychains</a></li>`;
+const kcard = (t, i) => `<article class="kcard reveal" id="${t.k}" style="transition-delay:${i * 90}ms">
+  ${t.tag ? `<span class="tag">${t.tag}</span>` : ''}<div class="art" data-patch="${t.k}"></div>
+  <h3>${t.n}</h3><p>${t.d}</p><ul class="pros">${t.pros.map(p => `<li>${p}</li>`).join('')}</ul>
+  <span class="best">Best for: ${t.best}</span>
+  <a href="#quote" class="btn btn-red" data-settype="keychain">Quote ${t.s.toLowerCase()} keychains</a></article>`;
+$('#kcTypes').innerHTML = KEYS.map(kcard).join('');
+$('#kcMini').innerHTML = KEYS.map(t => `<a class="kmini" href="#${t.k}"><div class="art" data-patch="${t.k}"></div><b>${t.s}</b></a>`).join('');
+$('#kcUses').innerHTML = KUSES.map((u, i) => `<div class="kuse reveal" style="transition-delay:${(i % 3) * 70}ms"><div class="ic">${icon(u[0])}</div><b>${u[1]}</b></div>`).join('');
+$('#stepsList3').innerHTML = stepsHTML;
+/* branded clips: play only while on screen */
+const clipIO = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting && !reduce) { const p = v.play(); if (p) p.catch(() => {}); } else v.pause(); }), { threshold: .25 }) : null;
+$$('video.clip').forEach(v => { v.muted = true; if (clipIO) clipIO.observe(v); });
 $('#footInds').innerHTML = INDS.slice(0, 6).map(x => `<li><a href="#industries">${x.n}</a></li>`).join('');
 $('#yr').textContent = new Date().getFullYear();
 
@@ -370,7 +414,7 @@ addEventListener('keydown', e => {
 });
 
 /* ---------------- router ---------------- */
-const VIEWS = ['home', 'patches', 'industries', 'picker', 'quote', 'about'];
+const VIEWS = ['home', 'patches', 'keychains', 'industries', 'picker', 'quote', 'about'];
 let curView = null;
 function route() {
   const h = decodeURIComponent(location.hash.slice(1));
@@ -392,7 +436,7 @@ function route() {
 }
 document.addEventListener('click', e => {
   const a = e.target.closest('[data-settype]');
-  if (a) { Q.type = a.dataset.settype; if (Q.step === 0) Q.step = 1; }
+  if (a) { if (Q.type !== a.dataset.settype) Q.backing = ''; Q.type = a.dataset.settype; if (Q.step === 0) Q.step = 1; }
 });
 addEventListener('hashchange', route);
 
@@ -501,6 +545,7 @@ const FN = ['Patch type', 'Size', 'Quantity', 'Backing', 'Shape and colours', 'D
 const SIZES = ['2"', '2.5"', '3"', '3.5"', '4"', '5"', '7"', '10" back', 'Custom'];
 const QTYS = ['50', '100', '200', '300', '500', '1000', '2500', 'Other'];
 const BACKS = [['Sew-on', 'needle'], ['Iron-on', 'iron'], ['Hook and loop', 'hook'], ['Peel and stick', 'sticker'], ['No backing', 'none']];
+const KSIDES = [['PVC, one side', 'layers'], ['PVC, both sides', 'layers'], ['Embroidered, one side', 'needle'], ['Embroidered, both sides', 'needle'], ['Woven, one side', 'text'], ['Woven, both sides', 'text']];
 const SHAPES = [['Circle', 'circle'], ['Rectangle', 'square'], ['Shield', 'shield'], ['Custom cut', 'cut']];
 const DEADLINES = [['Standard', 'clock', 'Regular production'], ['Rush', 'bolt', 'Prioritised production'], ['By a date', 'cal', 'I have an event date']];
 const COUNTRIES = ['United States', 'Canada', 'United Kingdom', 'Ireland', 'Germany', 'France', 'Netherlands', 'Italy', 'Spain', 'United Arab Emirates', 'Saudi Arabia', 'Qatar', 'Australia', 'New Zealand', 'Pakistan', 'Other'];
@@ -512,14 +557,15 @@ const choose = (key, arr, cls = '', withIcon = true, sub) => `<div class="tiles 
 function fnStepHTML(s) {
   switch (s) {
     case 0: return `<h2>Which patch type?</h2><p class="hint">Not sure? <a href="#picker">Ask the AI patch picker</a>.</p>
-      <div class="tiles">${TYPES.map(t => `<button type="button" class="tile${Q.type === t.k ? ' on' : ''}" data-k="type" data-v="${t.k}"><span class="art" data-patch="${t.k}"></span>${t.s}</button>`).join('')}</div>`;
+      <div class="tiles">${[...TYPES, TMAP.keychain].map(t => `<button type="button" class="tile${Q.type === t.k ? ' on' : ''}" data-k="type" data-v="${t.k}"><span class="art" data-patch="${t.k}"></span>${t.s}</button>`).join('')}</div>`;
     case 1: return `<h2>What size?</h2><p class="hint">Size is the longest side, width or height. Most chest patches are 3 to 3.5 inches.</p>
       ${choose('size', SIZES, '', false)}
       ${Q.size === 'Custom' ? `<div class="row" style="margin-top:16px"><div class="field"><label for="qw">Width (inches)</label><input id="qw" inputmode="decimal" data-f="w" value="${esc(Q.w)}"></div><div class="field"><label for="qh">Height (inches)</label><input id="qh" inputmode="decimal" data-f="h" value="${esc(Q.h)}"></div></div>` : ''}`;
     case 2: return `<h2>How many patches?</h2><p class="hint">The more you order, the lower the price per patch.</p>
       ${choose('qty', QTYS, '', false)}
       ${Q.qty === 'Other' ? `<div class="field" style="margin-top:16px;max-width:260px"><label for="qo">Quantity</label><input id="qo" inputmode="numeric" data-f="qtyOther" value="${esc(Q.qtyOther)}"></div>` : ''}`;
-    case 3: return `<h2>How will it attach?</h2><p class="hint">Sew-on is the most permanent. Hook and loop lets you swap patches.</p>${choose('backing', BACKS, 't3')}`;
+    case 3: if (Q.type === 'keychain') return `<h2>Which keychain style?</h2><p class="hint">PVC, embroidered or woven, with your design on one side or both.</p>${choose('backing', KSIDES, 't3')}`;
+      return `<h2>How will it attach?</h2><p class="hint">Sew-on is the most permanent. Hook and loop lets you swap patches.</p>${choose('backing', BACKS, 't3')}`;
     case 4: return `<h2>Shape, border and colours</h2><p class="hint">Pick the closest shape. We follow your artwork for custom cuts.</p>${choose('shape', SHAPES)}
       <p class="sublabel">Border</p>${choose('border', ['Merrow border', 'Heat-cut edge', 'Laser-cut edge', 'Recommend for me'], '', false)}
       <p class="sublabel">Number of colours</p><div class="range-wrap"><input type="range" min="1" max="12" value="${Q.colors}" data-f="colors" aria-label="Number of colours"><output id="colOut">${Q.colors}</output></div>`;
@@ -544,7 +590,7 @@ function fnValid(s) {
   if (s === 0 && !Q.type) return 'Choose a patch type to continue.';
   if (s === 1 && (!Q.size || (Q.size === 'Custom' && !(+Q.w > 0 && +Q.h > 0)))) return 'Choose a size or enter width and height.';
   if (s === 2 && (!Q.qty || (Q.qty === 'Other' && !(+Q.qtyOther > 0)))) return 'Choose a quantity.';
-  if (s === 3 && !Q.backing) return 'Choose a backing.';
+  if (s === 3 && !Q.backing) return Q.type === 'keychain' ? 'Choose a keychain style.' : 'Choose a backing.';
   if (s === 4 && !Q.shape) return 'Choose a shape.';
   if (s === 5 && (!Q.deadline || (Q.deadline === 'By a date' && !Q.date))) return 'Tell us when you need them.';
   if (s === 6 && !Q.files.length && !Q.design && !Q.notes.trim()) return 'Upload artwork, describe it, or tick design it for me.';
@@ -552,7 +598,7 @@ function fnValid(s) {
   return '';
 }
 function fnRender() {
-  $('#fnSteps').innerHTML = FN.map((n, i) => `<button type="button" class="${i < Q.step || Q.done ? 'done' : ''}${i === Q.step && !Q.done ? ' cur' : ''}" data-go="${i}" ${i > Q.step || Q.done ? 'disabled' : ''}><i>${i < Q.step || Q.done ? '✓' : i + 1}</i>${n}</button>`).join('');
+  $('#fnSteps').innerHTML = FN.map(n => n === 'Backing' && Q.type === 'keychain' ? 'Style' : n).map((n, i) => `<button type="button" class="${i < Q.step || Q.done ? 'done' : ''}${i === Q.step && !Q.done ? ' cur' : ''}" data-go="${i}" ${i > Q.step || Q.done ? 'disabled' : ''}><i>${i < Q.step || Q.done ? '✓' : i + 1}</i>${n}</button>`).join('');
   $('#fnBar').style.width = (Q.done ? 100 : Q.step / FN.length * 100) + '%';
   $('#fnErr').textContent = '';
   const nav = $('.fn-nav');
@@ -574,7 +620,7 @@ function fnRender() {
 function fnSummary() {
   $('#sumArt').innerHTML = `<div class="art">${art(Q.type || 'embroidered')}</div>`;
   const size = Q.size === 'Custom' ? (Q.w && Q.h ? `${Q.w}" x ${Q.h}"` : 'Custom') : Q.size;
-  const rows = [['Type', Q.type ? TMAP[Q.type].s : ''], ['Size', size], ['Quantity', Q.qty === 'Other' ? Q.qtyOther : Q.qty], ['Backing', Q.backing], ['Shape', Q.shape], ['Border', Q.border], ['Colours', Q.step > 4 || Q.shape ? String(Q.colors) : ''], ['Deadline', Q.deadline === 'By a date' ? Q.date : Q.deadline], ['Artwork', Q.files.length ? Q.files.length + ' file' + (Q.files.length > 1 ? 's' : '') : Q.design ? 'Design for me' : '']];
+  const rows = [['Type', Q.type ? TMAP[Q.type].s : ''], ['Size', size], ['Quantity', Q.qty === 'Other' ? Q.qtyOther : Q.qty], [Q.type === 'keychain' ? 'Style' : 'Backing', Q.backing], ['Shape', Q.shape], ['Border', Q.border], ['Colours', Q.step > 4 || Q.shape ? String(Q.colors) : ''], ['Deadline', Q.deadline === 'By a date' ? Q.date : Q.deadline], ['Artwork', Q.files.length ? Q.files.length + ' file' + (Q.files.length > 1 ? 's' : '') : Q.design ? 'Design for me' : '']];
   $('#sumList').innerHTML = rows.map(r => `<dt>${r[0]}</dt><dd>${r[1] ? esc(r[1]) : '<span style="color:#55555f">Not set</span>'}</dd>`).join('');
 }
 function fnFiles() {
@@ -599,6 +645,7 @@ function addFiles(list) {
 fnBody.addEventListener('click', e => {
   const t = e.target.closest('.tile');
   if (t) {
+    if (t.dataset.k === 'type' && Q.type !== t.dataset.v) Q.backing = '';
     Q[t.dataset.k] = t.dataset.v;
     const rerender = ['size', 'qty', 'deadline'].includes(t.dataset.k);
     if (rerender) fnRender(); else { $$(`.tile[data-k="${t.dataset.k}"]`, fnBody).forEach(b => b.classList.toggle('on', b === t)); fnSummary(); }

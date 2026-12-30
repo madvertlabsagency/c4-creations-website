@@ -7,6 +7,8 @@ Static, dependency-free site for C4 Creations Custom Patches. Open `index.html` 
 - `assets/style.css`: brand theme (red, white and black gradients), layout and animations
 - `assets/app.js`: content data, patch illustrations (inline SVG), logo loader, AI patch picker, multi-step quote funnel
 - `assets/logo.webp`, favicons: made from the client's badge
+- `assets/video/`: two short silent branded clips cut from the client's factory video (keychain close-up, embroidery machine line)
+- `#keychains`: keychains page (PVC, embroidered, woven); keychain option in the quote form
 
 ## Placeholder content to replace before launch
 - Stats, star rating, testimonials, client logos and UGC videos are marked "Sample" on the page

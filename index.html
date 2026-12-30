@@ -76,6 +76,7 @@
     </a>
     <nav class="menu" id="menu" aria-label="Main">
       <a href="#patches" data-nav="patches">Patch types</a>
+      <a href="#keychains" data-nav="keychains">Keychains</a>
       <a href="#industries" data-nav="industries">Industries</a>
       <a href="#picker" data-nav="picker" class="ai-link"><span class="spark"></span>AI patch picker</a>
       <a href="#about" data-nav="about">About us</a>
@@ -133,6 +134,22 @@
         <p class="sub">Choose the craft that fits your design, budget and where the patch will live. Not sure? Let the AI patch picker choose for you.</p>
       </div>
       <div class="types" id="typesGrid"></div>
+    </div>
+  </section>
+
+  <section class="sec kc-band">
+    <div class="wrap kc-band-in">
+      <div class="phone reveal"><video class="clip" src="assets/video/c4-keychains.mp4" poster="assets/video/c4-keychains.jpg" muted loop playsinline preload="metadata" aria-label="C4 Creations embroidered keychain close-up"></video></div>
+      <div class="reveal">
+        <p class="eyebrow light"><span class="dot"></span>Now making keychains</p>
+        <h2>Custom keychains in <span class="grad-txt">PVC, embroidery and woven</span></h2>
+        <p class="sub">The same craft as our patches, made to ride on keys, bags and lanyards. Your logo on one side or both, made in-house and shipped worldwide.</p>
+        <div class="kmini-row" id="kcMini"></div>
+        <div class="hero-cta">
+          <a href="#keychains" class="btn btn-white btn-lg">Explore keychains</a>
+          <a href="#quote" class="btn btn-ghost btn-lg" data-settype="keychain">Quote my keychains</a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -298,6 +315,66 @@
   <section class="cta-band"><div class="wrap cta-in"><div><h2>Know what you want?</h2><p>Start your quote with the patch type already selected.</p></div><a href="#quote" class="btn btn-white btn-lg">Start my quote</a></div></section>
 </div>
 
+<!-- ===================== KEYCHAINS ===================== -->
+<div class="view" data-view="keychains" hidden>
+  <section class="page-hero kc-hero">
+    <div class="wrap kc-hero-in">
+      <div>
+        <p class="eyebrow">Custom keychains</p>
+        <h1>Keychains with the same craft as our patches</h1>
+        <p class="lead">PVC, embroidered and woven keychains made in our own Pakistan facility. Your logo on one side or both, in your exact colours, for brands, teams, crews and events worldwide.</p>
+        <div class="hero-cta">
+          <a href="#quote" class="btn btn-red btn-lg" data-settype="keychain">Quote my keychains</a>
+          <a href="#kc-types" class="btn btn-ghost btn-lg">See the 3 styles</a>
+        </div>
+        <ul class="hero-trust">
+          <li><b>Free</b> digital proof</li>
+          <li><b>One or both</b> sides</li>
+          <li><b>Worldwide</b> delivery</li>
+        </ul>
+      </div>
+      <div class="phone"><video class="clip" src="assets/video/c4-keychains.mp4" poster="assets/video/c4-keychains.jpg" muted loop playsinline preload="metadata" aria-label="C4 Creations embroidered keychain close-up"></video></div>
+    </div>
+  </section>
+  <section class="sec" id="kc-types">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">Keychain styles</p>
+        <h2>Three ways to carry your brand</h2>
+        <p class="sub">Pick the style that fits your design and budget. Not sure? Tell us about it in your quote and your specialist recommends one.</p>
+      </div>
+      <div class="kcards" id="kcTypes"></div>
+    </div>
+  </section>
+  <section class="sec light">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">Who orders keychains</p>
+        <h2>Small item, big reach</h2>
+      </div>
+      <div class="kuses" id="kcUses"></div>
+    </div>
+  </section>
+  <section class="sec kc-band">
+    <div class="wrap kc-band-in">
+      <div class="phone reveal"><video class="clip" src="assets/video/c4-factory.mp4" poster="assets/video/c4-factory.jpg" muted loop playsinline preload="metadata" aria-label="C4 Creations multi-head embroidery machines at work"></video></div>
+      <div class="reveal">
+        <p class="eyebrow light"><span class="dot"></span>Inside our facility</p>
+        <h2>Made in-house, start to finish</h2>
+        <p class="sub">Your keychains run on the same multi-head embroidery lines as our patches. Every piece is checked against your approved proof before it ships.</p>
+        <a href="#about" class="btn btn-white btn-lg">About C4 Creations</a>
+      </div>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="wrap">
+      <div class="sec-head reveal"><p class="eyebrow">How it works</p><h2>From logo to keychain in five steps</h2></div>
+      <ol class="steps" id="stepsList3"></ol>
+    </div>
+  </section>
+  <section class="cta-band"><div class="wrap cta-in"><div><h2>Ready for your keychains?</h2><p>Send your logo and get a free digital proof before you pay.</p></div><a href="#quote" class="btn btn-white btn-lg" data-settype="keychain">Quote my keychains</a></div></section>
+</div>
+
 <!-- ===================== INDUSTRIES ===================== -->
 <div class="view" data-view="industries" hidden>
   <section class="page-hero">
@@ -382,7 +459,7 @@
   <section class="sec">
     <div class="wrap">
       <div class="sec-head"><p class="eyebrow">Experience</p><h2>What's inside our facility</h2></div>
-      <div class="cards3" id="facility"></div>
+      <div class="fac-wrap"><div class="phone"><video class="clip" src="assets/video/c4-factory.mp4" poster="assets/video/c4-factory.jpg" muted loop playsinline preload="metadata" aria-label="C4 Creations multi-head embroidery machines at work"></video></div><div class="cards3" id="facility"></div></div>
     </div>
   </section>
   <section class="sec light">
@@ -413,6 +490,7 @@
     <div><h4>Industries</h4><ul id="footInds"></ul></div>
     <div><h4>Company</h4><ul>
       <li><a href="#about">About us</a></li>
+      <li><a href="#keychains">Keychains</a></li>
       <li><a href="#picker">AI patch picker</a></li>
       <li><a href="#quote">Get a quote</a></li>
       <li><a href="#home-faq">FAQ</a></li>

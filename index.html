@@ -111,19 +111,28 @@
         </ul>
         <div class="rating reveal"><span class="stars">★★★★★</span><span><b>4.9/5</b> from 1,200+ buyers</span><span class="sample">Sample</span></div>
       </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="orbit">
-          <div class="hp hp1" data-patch="chenille"></div>
-          <div class="hp hp2" data-patch="pvc"></div>
-          <div class="hp hp3" data-patch="woven"></div>
-          <div class="hp hp4" data-patch="bullion"></div>
-          <div class="hp hp5" data-patch="leather"></div>
+      <div class="hero-art hero-video">
+        <div class="hv-frame">
+          <video class="clip hv" src="assets/video/c4-hero.mp4" poster="assets/video/c4-hero.jpg" muted loop playsinline autoplay preload="auto" aria-label="C4 Creations embroidery machines and finished patches"></video>
+          <span class="hv-live"><i></i>Live from our floor</span>
         </div>
-        <div class="hero-badge"><img src="assets/logo.webp" alt="" width="420" height="420"></div>
-        <svg class="thread" viewBox="0 0 600 600"><path d="M20 520 C 160 380, 120 180, 300 120 S 520 220, 580 60"/></svg>
+        <div class="hv-chip hv-chip1"><img src="assets/art/real-lamb.webp" alt="" width="64" height="64"><div><b>Fine detail</b><span>Embroidered</span></div></div>
+        <div class="hv-chip hv-chip2"><img src="assets/art/real-keychain.webp" alt="" width="64" height="64"><div><b>Keychains</b><span>PVC, embroidered, woven</span></div></div>
+        <img class="hv-badge" src="assets/logo.webp" alt="" width="120" height="120">
       </div>
     </div>
     <div class="marquee" aria-hidden="true"><div class="mq-track" id="mq"></div></div>
+  </section>
+
+  <section class="sec reel-sec">
+    <div class="wrap">
+      <div class="sec-head reveal center-head">
+        <p class="eyebrow">Made by C4 Creations</p>
+        <h2>Patches for every brand, team and club</h2>
+      </div>
+    </div>
+    <div class="reel" aria-hidden="true"><div class="reel-track" id="reel1"></div></div>
+    <div class="reel" aria-hidden="true"><div class="reel-track rev" id="reel2"></div></div>
   </section>
 
   <section class="sec">
@@ -183,6 +192,28 @@
     </div>
   </section>
 
+  <section class="sec floor">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">Inside our facility</p>
+        <h2>Watch your patch come to life</h2>
+        <p class="sub">Real footage from the C4 Creations floor. No stock video, no mockups.</p>
+      </div>
+      <div class="frow reveal">
+        <div class="phone"><video class="clip" src="assets/video/c4-stitch.mp4" poster="assets/video/c4-stitch.jpg" muted loop playsinline preload="metadata" aria-label="Embroidery machine stitching a detailed patch"></video></div>
+        <div><span class="fnum">01</span><h3>Stitched on industrial multi-head machines</h3><p>Every design is digitised in-house, then stitched on Tajima multi-head embroidery machines for clean lines and even thread density, from the first piece to the thousandth.</p></div>
+      </div>
+      <div class="frow alt reveal">
+        <div class="phone"><video class="clip" src="assets/video/c4-lamb.mp4" poster="assets/video/c4-lamb.jpg" muted loop playsinline preload="metadata" aria-label="Close-up of a finished fine-detail embroidered patch"></video></div>
+        <div><span class="fnum">02</span><h3>Detail that holds up close</h3><p>Fur, shading and thin lines stay sharp because we choose stitch types and thread counts for your artwork, not a preset. Get close and it still looks right.</p></div>
+      </div>
+      <div class="frow reveal">
+        <div class="phone"><video class="clip" src="assets/video/c4-backpatch.mp4" poster="assets/video/c4-backpatch.jpg" muted loop playsinline preload="metadata" aria-label="Large embroidered back patch"></video></div>
+        <div><span class="fnum">03</span><h3>Big back patches, built to last</h3><p>Large jacket and vest back patches with heavy fill, bold outlines and a clean finished edge, made for riders, clubs and crews.</p></div>
+      </div>
+    </div>
+  </section>
+
   <section class="sec stats-band">
     <div class="wrap">
       <div class="stats" id="stats"></div>
@@ -194,7 +225,7 @@
     <div class="wrap">
       <div class="sec-head reveal">
         <p class="eyebrow">Styles we make</p>
-        <h2>Built for every look, from heritage to streetwear</h2>
+        <h2>Built for every look, from streetwear to club colours</h2>
       </div>
       <div class="gallery" id="gallery"></div>
     </div>
@@ -215,9 +246,9 @@
   <section class="sec">
     <div class="wrap">
       <div class="sec-head reveal">
-        <p class="eyebrow">Real customers, real patches</p>
-        <h2>Unboxings and on-the-jacket videos</h2>
-        <p class="sub">Short clips from customers wearing their C4 patches. <span class="sample">Sample placeholders</span></p>
+        <p class="eyebrow">From the C4 floor</p>
+        <h2>Real patches, real machines</h2>
+        <p class="sub">Short clips straight from our production floor. Tap any clip to watch it bigger.</p>
       </div>
       <div class="ugc-wrap">
         <button class="car-btn prev" data-car="ugc" data-dir="-1" aria-label="Previous videos">‹</button>
@@ -510,9 +541,9 @@
 <div class="modal" id="modal" hidden>
   <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="mTitle">
     <button class="modal-x" id="modalX" aria-label="Close">×</button>
-    <div class="modal-video"><div class="play big"></div></div>
-    <h3 id="mTitle">Customer video</h3>
-    <p id="mText">This is a placeholder. The client's real customer video will play here.</p>
+    <div class="modal-video"><video id="mVideo" muted loop playsinline controls></video></div>
+    <h3 id="mTitle">C4 Creations</h3>
+    <p id="mText"></p>
   </div>
 </div>
 

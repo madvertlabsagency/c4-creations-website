@@ -221,8 +221,20 @@ const STEPS = [
   ['Delivered worldwide', 'Tracked express shipping to your door, wherever you are.']
 ];
 const STATS = [[10, '+', 'Years of patch making'], [2, 'M+', 'Patches produced'], [1500, '+', 'Brands and teams served'], [40, '+', 'Countries shipped to']];
-const GALLERY = [['bullion', 'Heritage bullion crest'], ['chenille', 'Varsity chenille letter'], ['pvc', 'Tactical PVC patch'], ['rocker', 'Biker back rocker'], ['leather', 'Leather cap patch'], ['woven', 'Fine woven shield'], ['printed', 'Full-colour event patch'], ['puff', '3D puff streetwear']];
-const UGC = [['pvc', 'Unboxing 500 PVC patches', 'Outdoor brand'], ['chenille', 'Varsity jacket reveal', 'High school team'], ['rocker', 'Back patch on the cut', 'Motorcycle club'], ['leather', 'Leather patch cap close-up', 'Streetwear label'], ['embroidered', 'Kit day with new crests', 'Football club'], ['bullion', 'Blazer crest, hand-made', 'Alumni society']];
+const GALLERY = [['made-streetwear', 'Streetwear jacket patches'], ['made-clubs', 'Biker club back patches'], ['made-teams', 'Team crests and caps'], ['made-brands', 'Brand merch and hoodies'], ['made-small-business', 'Small business aprons'], ['hero-flatlay', 'Mixed patch styles'], ['eagle', 'Embroidered eagle detail'], ['heat-press', 'Heat-press application']];
+const UGC = [['c4-stitch', 'Stitching a detailed patch', 'Tajima multi-head embroidery'], ['c4-lamb', 'Finished fine-detail patch', 'Embroidered'], ['c4-backpatch', 'Large back patch', 'Embroidered, made to order'], ['c4-keychains', 'Embroidered keychain tag', 'Keychains'], ['c4-factory', 'Our embroidery line', 'Made in-house']];
+const REEL1 = [['real-lamb', 'Fine detail embroidered patch'], ['hero-flatlay', 'Mixed patch styles'], ['real-backpatch', 'Large back patch'], ['eagle', 'Embroidered eagle'], ['real-keychain', 'Embroidered keychain'], ['badge-mountain', 'Outdoor badge'], ['made-streetwear', 'Streetwear jacket'], ['real-stitch', 'On the machine']];
+const REEL2 = [['made-clubs', 'Biker club vest'], ['made-teams', 'Team jerseys and caps'], ['real-backpatch2', 'Back patch detail'], ['made-brands', 'Brand merch'], ['made-small-business', 'Small business apron'], ['heat-press', 'Heat-press application'], ['real-lamb', 'Detail close-up'], ['eagle', 'Thread detail']];
+const FLAG = {
+  US: '<svg viewBox="0 0 38 26"><rect width="38" height="26" fill="#fff"/><g fill="#b22234">' + Array.from({ length: 7 }, (_, i) => `<rect y="${i * 4}" width="38" height="2"/>`).join('') + '</g><rect width="17" height="14" fill="#3c3b6e"/><g fill="#fff">' + Array.from({ length: 12 }, (_, i) => `<circle cx="${2.5 + (i % 4) * 4}" cy="${2.5 + Math.floor(i / 4) * 4.4}" r=".8"/>`).join('') + '</g></svg>',
+  CA: '<svg viewBox="0 0 38 26"><rect width="38" height="26" fill="#fff"/><rect width="9.5" height="26" fill="#d52b1e"/><rect x="28.5" width="9.5" height="26" fill="#d52b1e"/><path d="M19 5l1.4 2.8 1.6-.6-.5 3.5 2.2-1.6.5 1.4 2.3-.4-.9 2.4 1 .6-3.6 2.8.4 1.4-3.5-.5V21h-1.2v-4.2l-3.5.5.4-1.4-3.6-2.8 1-.6-.9-2.4 2.3.4.5-1.4 2.2 1.6-.5-3.5 1.6.6z" fill="#d52b1e"/></svg>',
+  UK: '<svg viewBox="0 0 38 26"><rect width="38" height="26" fill="#012169"/><path d="M0 0l38 26M38 0L0 26" stroke="#fff" stroke-width="5"/><path d="M0 0l38 26M38 0L0 26" stroke="#c8102e" stroke-width="2"/><path d="M19 0v26M0 13h38" stroke="#fff" stroke-width="8"/><path d="M19 0v26M0 13h38" stroke="#c8102e" stroke-width="4.5"/></svg>',
+  EU: '<svg viewBox="0 0 38 26"><rect width="38" height="26" fill="#003399"/><g fill="#ffcc00">' + Array.from({ length: 12 }, (_, i) => { const a = i * Math.PI / 6; return `<circle cx="${(19 + Math.cos(a) * 8).toFixed(2)}" cy="${(13 + Math.sin(a) * 8).toFixed(2)}" r="1.1"/>`; }).join('') + '</g></svg>',
+  AE: '<svg viewBox="0 0 38 26"><rect width="38" height="26" fill="#fff"/><rect width="38" height="8.7" fill="#00732f"/><rect y="17.3" width="38" height="8.7" fill="#000"/><rect width="10" height="26" fill="#ff0000"/></svg>',
+  AU: '<svg viewBox="0 0 38 26"><rect width="38" height="26" fill="#012169"/><g transform="scale(.5)"><path d="M0 0l38 26M38 0L0 26" stroke="#fff" stroke-width="5"/><path d="M0 0l38 26M38 0L0 26" stroke="#c8102e" stroke-width="2"/><path d="M19 0v26M0 13h38" stroke="#fff" stroke-width="8"/><path d="M19 0v26M0 13h38" stroke="#c8102e" stroke-width="4.5"/></g><g fill="#fff"><circle cx="9.5" cy="20" r="2"/><circle cx="29" cy="6" r="1.1"/><circle cx="25" cy="12" r="1.1"/><circle cx="33" cy="11" r="1.1"/><circle cx="29" cy="21" r="1.2"/><circle cx="31" cy="15" r=".7"/></g></svg>',
+  PK: '<svg viewBox="0 0 38 26"><rect width="38" height="26" fill="#01411c"/><rect width="9.5" height="26" fill="#fff"/><circle cx="24" cy="13" r="7" fill="#fff"/><circle cx="25.8" cy="11.6" r="6" fill="#01411c"/><path d="M28.6 7.4l.6 2.1 2.2-.1-1.8 1.3.8 2-1.8-1.3-1.7 1.3.7-2-1.8-1.3 2.2.1z" fill="#fff"/></svg>',
+  WW: '<svg viewBox="0 0 38 26"><rect width="38" height="26" fill="#16161b"/><g fill="none" stroke="#ff3a3f" stroke-width="1.4"><circle cx="19" cy="13" r="9"/><path d="M10 13h18M19 4c4 3 4 15 0 18M19 4c-4 3-4 15 0 18"/></g></svg>'
+};
 const TESTIS = [
   ['The proof came back fast and the finished PVC patches looked even better than the mockup. Our whole crew noticed the quality.', 'Alex R.', 'Outdoor gear brand, USA'],
   ['We ordered chenille letters for the whole team. Colours matched our school perfectly and they arrived before the season started.', 'Hannah M.', 'Athletics coordinator, UK'],
@@ -268,18 +280,19 @@ const stepsHTML = STEPS.map((s, i) => `<li class="reveal" style="transition-dela
 $('#stepsList').innerHTML = stepsHTML; $('#stepsList2').innerHTML = stepsHTML;
 const statsHTML = STATS.map(s => `<div class="stat reveal"><b data-count="${s[0]}" data-suf="${s[1]}">0${s[1]}</b><span>${s[2]}</span></div>`).join('');
 $('#stats').innerHTML = statsHTML; $('#stats2').innerHTML = statsHTML;
-$('#gallery').innerHTML = GALLERY.map((g, i) => `<figure class="g-item reveal" style="transition-delay:${(i % 4) * 70}ms;margin:0"><div class="art" data-patch="${g[0]}"></div><figcaption>${g[1]}</figcaption></figure>`).join('');
+$('#gallery').innerHTML = GALLERY.map((g, i) => `<figure class="g-item photo reveal" style="transition-delay:${(i % 4) * 70}ms;margin:0"><img src="assets/art/${g[0]}.webp" alt="${g[1]}" loading="lazy"><figcaption>${g[1]}</figcaption></figure>`).join('');
 const indHTML = (x, i) => `<article class="ind reveal" style="transition-delay:${(i % 4) * 70}ms"><div class="ic">${icon(x.ic)}</div><h3>${x.n}</h3><p>${x.d}</p><span class="best">Best with: ${x.b}</span></article>`;
 $('#indsHome').innerHTML = INDS.slice(0, 8).map(indHTML).join('');
 $('#indsAll').innerHTML = INDS.map(indHTML).join('');
 const vbg = ['linear-gradient(135deg,#3a0609,#e3141b,#0b0b0d)', 'linear-gradient(135deg,#0b0b0d,#5a0408,#ff3a3f)', 'linear-gradient(135deg,#1c1c22,#8e0a10,#0b0b0d)'];
-$('#ugc').innerHTML = UGC.map((u, i) => `<button type="button" class="vid" data-vid="${i}" aria-label="Play video: ${u[1]}">
-  <div class="vbg" style="background-image:${vbg[i % 3]}"></div><div class="vart" data-patch="${u[0]}"></div>
-  <span class="user"><span class="av">${u[2][0]}</span>${u[2]}</span><span class="sample">Sample</span>
-  <div class="play"></div><div class="vmeta"><b>${u[1]}</b><span>Customer video placeholder</span></div></button>`).join('');
+$('#ugc').innerHTML = UGC.map((u, i) => `<button type="button" class="vid real" data-vid="${i}" aria-label="Watch: ${u[1]}">
+  <video class="clip" src="assets/video/${u[0]}.mp4" poster="assets/video/${u[0]}.jpg" muted loop playsinline preload="none"></video>
+  <span class="expand" aria-hidden="true"></span></button>`).join('');
 $('#logos').innerHTML = Array.from({ length: 6 }, () => `<div class="logo-tile">Client logo</div>`).join('');
 $('#testis').innerHTML = TESTIS.map((t, i) => `<figure class="testi reveal" style="margin:0;transition-delay:${i * 90}ms"><div class="stars">★★★★★</div><p>${t[0]}</p><figcaption class="who"><span class="av">${t[1][0]}</span><div><b>${t[1]}</b><span>${t[2]}</span></div></figcaption></figure>`).join('');
-const regHTML = REGIONS.map(r => `<div class="region"><span class="flag">${r[0]}</span><div><b>${r[1]}</b><span>${r[2]}</span></div></div>`).join('');
+const regHTML = REGIONS.map(r => `<div class="region"><span class="flag fl" title="${r[1]}">${FLAG[r[0]] || r[0]}</span><div><b>${r[1]}</b><span>${r[2]}</span></div></div>`).join('');
+const reelHTML = a => [...a, ...a].map(x => `<figure class="rtile"><img src="assets/art/${x[0]}.webp" alt="" loading="lazy" width="220" height="220"><figcaption>${x[1]}</figcaption></figure>`).join('');
+$('#reel1').innerHTML = reelHTML(REEL1); $('#reel2').innerHTML = reelHTML(REEL2);
 $('#regions').innerHTML = regHTML; $('#regions2').innerHTML = regHTML;
 $('#whys').innerHTML = WHYS.map((w, i) => `<div class="whyc reveal" style="transition-delay:${(i % 3) * 80}ms"><div class="num">${w[0]}</div><h3>${w[1]}</h3><p>${w[2]}</p></div>`).join('');
 $('#faq').innerHTML = FAQS.map((f, i) => `<details${i === 0 ? ' open' : ''}><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
@@ -396,13 +409,14 @@ $$('.car-btn').forEach(b => b.addEventListener('click', () => {
 
 /* video modal */
 const modal = $('#modal');
-const closeModal = () => { modal.hidden = true; };
+const closeModal = () => { modal.hidden = true; const mv = $('#mVideo'); if (mv) mv.pause(); };
 $('#ugc').addEventListener('click', e => {
   const v = e.target.closest('.vid'); if (!v) return;
-  const u = UGC[+v.dataset.vid];
+  const u = UGC[+v.dataset.vid], mv = $('#mVideo');
   $('#mTitle').textContent = u[1];
-  $('#mText').textContent = 'Placeholder. A real customer video from ' + u[2].toLowerCase() + ' will play here once the client sends it.';
-  modal.hidden = false; $('#modalX').focus();
+  $('#mText').textContent = u[2];
+  mv.src = `assets/video/${u[0]}.mp4`; mv.poster = `assets/video/${u[0]}.jpg`;
+  modal.hidden = false; const p = mv.play(); if (p) p.catch(() => {}); $('#modalX').focus();
 });
 $('#modalX').addEventListener('click', closeModal);
 modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });

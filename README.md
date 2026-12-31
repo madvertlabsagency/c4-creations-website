@@ -8,7 +8,9 @@ Static, dependency-free site for C4 Creations Custom Patches. Open `index.html` 
 - `assets/app.js`: content data, patch illustrations (inline SVG), logo loader, AI patch picker, multi-step quote funnel
 - `assets/logo.webp`, favicons: made from the client's badge
 - `assets/video/`: two short silent branded clips cut from the client's factory video (keychain close-up, embroidery machine line)
-- `assets/video/c4-hero.mp4`: hero montage from the client's floor videos; `c4-stitch`, `c4-lamb`, `c4-backpatch`: feature clips
+- `assets/video/c4-hero.mp4`: 30s banner montage mixing the client's floor videos with the process illustrations; `c4-stitch`, `c4-lamb`, `c4-backpatch`: feature clips
+- `assets/video/c4-how-*.mp4`: AI-made illustrations of how PVC, chenille, woven and sublimated patches are made (labelled as illustrations on the page, not customer footage)
+- `assets/ai/`: AI-made product and industry photos
 - `assets/art/`: showcase artwork (reused from the agency's earlier patch project) and stills from the client's videos
 - `#keychains`: keychains page (PVC, embroidered, woven); keychain option in the quote form
 

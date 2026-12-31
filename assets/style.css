@@ -618,3 +618,11 @@ p{margin:0 0 1em}
 .ind-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
 .ind:hover .ind-img img{transform:scale(1.06)}
 .ind-img + .ic{margin-top:-26px;position:relative;border:3px solid #fff}
+
+/* how each patch is made */
+.how-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:44px}
+.how-card .phone{max-width:240px;margin-bottom:18px}
+.how-card h3{font-size:21px;margin:0 0 6px;text-align:center}
+.how-card p{color:var(--muted);font-size:15px;line-height:1.55;text-align:center;max-width:280px;margin:0 auto}
+@media(max-width:1000px){.how-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.how-grid{grid-template-columns:minmax(0,1fr);gap:40px}.how-card .phone{max-width:230px}}

@@ -137,6 +137,7 @@ ART.kc_woven = () => `${KRING}<g filter="url(#f-raise)">
 ART.keychain = ART.kc_pvc;
 const art = k => `<svg viewBox="0 0 200 200" role="img" aria-label="${esc(String(k).startsWith('kc_') || k === 'keychain' ? 'keychain' : k + ' patch')} illustration">${(ART[k] || ART.embroidered)()}</svg>`;
 const fillArt = (root = document) => $$('[data-patch]', root).forEach(el => { if (!el.dataset.done) { el.innerHTML = art(el.dataset.patch); el.dataset.done = 1; } });
+window.__fillArt = () => fillArt();
 
 /* ---------------- icons ---------------- */
 const IC = {
@@ -192,6 +193,10 @@ const TYPES = [
   { k: 'puff', n: '3D puff embroidery', s: '3D puff', d: 'Foam-backed stitching that rises off the garment. A bold, raised statement for caps and streetwear.', best: 'Caps, streetwear, fashion drops', detail: 40, dur: 80, tex: 100, min: 'Bold letters only', finish: 'Raised, sculpted', pros: ['Raised letters that stand out on caps', 'On-trend look for fashion and streetwear'] }
 ];
 const TMAP = Object.fromEntries(TYPES.map(t => [t.k, t]));
+/* photographic artwork per patch or keychain type; drawn art is the fallback */
+const PHOTO = { embroidered: 'assets/art/real-lamb.webp', pvc: 'assets/ai/p-pvc.jpg', chenille: 'assets/ai/p-chenille.jpg', leather: 'assets/ai/p-leather.jpg', woven: 'assets/ai/p-woven.jpg', bullion: 'assets/ai/p-bullion.jpg', puff: 'assets/ai/p-puff.jpg', printed: 'assets/ai/p-printed.jpg', kc_pvc: 'assets/ai/kc-pvc.jpg', kc_emb: 'assets/ai/kc-emb.jpg', kc_woven: 'assets/ai/kc-woven.jpg' };
+const pic = (k, label) => `<div class="art photo" data-fallback="${k}"><img src="${PHOTO[k]}" alt="${esc(label || '')}" loading="lazy" onerror="this.parentNode.classList.remove('photo');this.parentNode.dataset.patch=this.parentNode.dataset.fallback;this.remove();window.__fillArt&&window.__fillArt(this.parentNode)"></div>`;
+const artOrPic = (k, label) => PHOTO[k] ? pic(k, label) : `<div class="art" data-patch="${k}"></div>`;
 const KEYS = [
   { k: 'kc_pvc', n: 'PVC keychains', s: 'PVC', tag: 'Waterproof', d: 'Soft, flexible rubber moulded in raised 3D layers. Waterproof, bright and tough enough for daily keys, bags and gear.', best: 'Brand merch, giveaways, tactical, kids', pros: ['Raised 3D logo in your exact colours', 'Waterproof and nearly indestructible'] },
   { k: 'kc_emb', n: 'Embroidered keychains', s: 'Embroidered', tag: 'Classic', d: 'Stitched fabric tags with a clean wrapped edge, like the classic flight tag strap. Textured, light and made to last.', best: 'Aviation, clubs, teams, events', pros: ['Your design on one side or both', 'Textured stitched look people love to carry'] },
@@ -272,7 +277,7 @@ const BORDERS = [['circle', 'Merrow border', 'A thick wrapped edge for round, sq
 /* ---------------- render static sections ---------------- */
 const tile = (t, i) => `<a class="type reveal" href="#t-${t.k}" style="transition-delay:${(i % 4) * 70}ms">
   ${t.tag ? `<span class="tag">${t.tag}</span>` : ''}
-  <div class="art" data-patch="${t.k}"></div>
+  ${artOrPic(t.k, t.n)}
   <h3>${t.n}</h3><p>${t.d}</p><span class="more">Explore ${t.s.toLowerCase()}</span></a>`;
 $('#typesGrid').innerHTML = TYPES.map(tile).join('');
 $('#mq').innerHTML = [...TYPES, ...TYPES].map(t => `<span>${t.n}</span>`).join('');
@@ -281,7 +286,7 @@ $('#stepsList').innerHTML = stepsHTML; $('#stepsList2').innerHTML = stepsHTML;
 const statsHTML = STATS.map(s => `<div class="stat reveal"><b data-count="${s[0]}" data-suf="${s[1]}">0${s[1]}</b><span>${s[2]}</span></div>`).join('');
 $('#stats').innerHTML = statsHTML; $('#stats2').innerHTML = statsHTML;
 $('#gallery').innerHTML = GALLERY.map((g, i) => `<figure class="g-item photo reveal" style="transition-delay:${(i % 4) * 70}ms;margin:0"><img src="assets/art/${g[0]}.webp" alt="${g[1]}" loading="lazy"><figcaption>${g[1]}</figcaption></figure>`).join('');
-const indHTML = (x, i) => `<article class="ind reveal" style="transition-delay:${(i % 4) * 70}ms"><div class="ic">${icon(x.ic)}</div><h3>${x.n}</h3><p>${x.d}</p><span class="best">Best with: ${x.b}</span></article>`;
+const indHTML = (x, i) => `<article class="ind reveal" style="transition-delay:${(i % 4) * 70}ms"><div class="ind-img"><img src="assets/ai/ind-${x.k}.jpg" alt="${x.n}" loading="lazy" onerror="this.parentNode.remove()"></div><div class="ic">${icon(x.ic)}</div><h3>${x.n}</h3><p>${x.d}</p><span class="best">Best with: ${x.b}</span></article>`;
 $('#indsHome').innerHTML = INDS.slice(0, 8).map(indHTML).join('');
 $('#indsAll').innerHTML = INDS.map(indHTML).join('');
 const vbg = ['linear-gradient(135deg,#3a0609,#e3141b,#0b0b0d)', 'linear-gradient(135deg,#0b0b0d,#5a0408,#ff3a3f)', 'linear-gradient(135deg,#1c1c22,#8e0a10,#0b0b0d)'];
@@ -302,7 +307,7 @@ $('#borders').innerHTML = BORDERS.map(f => `<div class="mcard"><div class="ic">$
 $('#sizes').innerHTML = [2, 3, 4, 5, 7, 10].map(s => `<div class="size"><i style="width:${s * 13}px;height:${s * 13}px"></i><b>${s}"</b><span>${{ 2: 'Caps, sleeves', 3: 'Chest, uniforms', 4: 'Shoulders, bags', 5: 'Jackets, gear', 7: 'Large front', 10: 'Jacket back' }[s]}</span></div>`).join('');
 $('#typeJump').innerHTML = TYPES.map(t => `<a href="#t-${t.k}">${t.s}</a>`).join('');
 $('#typeDetails').innerHTML = TYPES.map(t => `<article class="tdet" id="t-${t.k}">
-  <div class="tdet-art"><div class="art" data-patch="${t.k}"></div></div>
+  <div class="tdet-art${PHOTO[t.k] ? ' has-photo' : ''}">${artOrPic(t.k, t.n)}</div>
   <div><p class="eyebrow">${t.tag || 'Patch type'}</p><h2>${t.n}</h2><p>${t.d}</p>
     <div class="specs"><div class="spec"><small>Best for</small><b>${t.best}</b></div><div class="spec"><small>Finish</small><b>${t.finish}</b></div><div class="spec"><small>Smallest detail</small><b>${t.min}</b></div><div class="spec"><small>Backings</small><b>${t.k === 'pvc' ? 'Sew-on, hook and loop' : 'Sew-on, iron-on, hook and loop'}</b></div></div>
     <div class="meter"><span>Fine detail</span><i style="--w:${t.detail}%"></i></div>
@@ -312,12 +317,12 @@ $('#typeDetails').innerHTML = TYPES.map(t => `<article class="tdet" id="t-${t.k}
   </div></article>`).join('');
 $('#footTypes').innerHTML = TYPES.slice(0, 6).map(t => `<li><a href="#t-${t.k}">${t.n}</a></li>`).join('') + `<li><a href="#keychains">Custom keychains</a></li>`;
 const kcard = (t, i) => `<article class="kcard reveal" id="${t.k}" style="transition-delay:${i * 90}ms">
-  ${t.tag ? `<span class="tag">${t.tag}</span>` : ''}<div class="art" data-patch="${t.k}"></div>
+  ${t.tag ? `<span class="tag">${t.tag}</span>` : ''}${artOrPic(t.k, t.n)}
   <h3>${t.n}</h3><p>${t.d}</p><ul class="pros">${t.pros.map(p => `<li>${p}</li>`).join('')}</ul>
   <span class="best">Best for: ${t.best}</span>
   <a href="#quote" class="btn btn-red" data-settype="keychain">Quote ${t.s.toLowerCase()} keychains</a></article>`;
 $('#kcTypes').innerHTML = KEYS.map(kcard).join('');
-$('#kcMini').innerHTML = KEYS.map(t => `<a class="kmini" href="#${t.k}"><div class="art" data-patch="${t.k}"></div><b>${t.s}</b></a>`).join('');
+$('#kcMini').innerHTML = KEYS.map(t => `<a class="kmini" href="#${t.k}">${artOrPic(t.k, t.n)}<b>${t.s}</b></a>`).join('');
 $('#kcUses').innerHTML = KUSES.map((u, i) => `<div class="kuse reveal" style="transition-delay:${(i % 3) * 70}ms"><div class="ic">${icon(u[0])}</div><b>${u[1]}</b></div>`).join('');
 $('#stepsList3').innerHTML = stepsHTML;
 /* branded clips: play only while on screen */

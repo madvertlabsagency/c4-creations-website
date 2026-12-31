@@ -381,7 +381,7 @@ const revealNow = () => $$('.view:not([hidden]) .hero .reveal').forEach(el => el
 function countUp(el) {
   if (el.dataset.ran) return; el.dataset.ran = 1;
   const end = +el.dataset.count, suf = el.dataset.suf, t0 = performance.now(), dur = reduce ? 1 : 1600;
-  const f = now => { const k = Math.min(1, (now - t0) / dur), v = Math.round(end * (1 - (1 - k) ** 3)); el.textContent = v.toLocaleString('en-US') + suf; if (k < 1) requestAnimationFrame(f); };
+  const f = now => { const k = Math.max(0, Math.min(1, (now - t0) / dur)), v = Math.round(end * (1 - (1 - k) ** 3)); el.textContent = v.toLocaleString('en-US') + suf; if (k < 1) requestAnimationFrame(f); };
   requestAnimationFrame(f);
 }
 observeAll();

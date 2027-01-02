@@ -182,6 +182,14 @@ const IC = {
 const icon = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${IC[k] || IC.star}</svg>`;
 
 /* ---------------- content ---------------- */
+/* contact details: fill these in once and the whole site (contact page, footer, quote form, WhatsApp button) uses them */
+const CONTACT = { whatsapp: '', email: '', location: 'Made in Pakistan, shipped worldwide' };
+const CONTACT_SAMPLE = { whatsapp: '+92 300 0000000', email: 'hello@yourdomain.com' };
+/* real patches made by C4 Creations, by type */
+const WORK = {
+  embroidered: [['c-bulldog', 'Bulldog pilot patch'], ['c-bigfoot', 'Bigfoot rider back patch'], ['c-tree', 'Tree of life patch'], ['c-lamb', 'Fine detail lamb patch'], ['c-eagle', 'Eagle crest patch'], ['c-sunvalley', 'Sun Valley, Idaho patch'], ['c-morelife', 'Script lettering patch'], ['c-flag', 'Flag patch'], ['c-callsign', 'Radio call sign patch'], ['c-hawkins', 'Fire department style patch'], ['c-pistons', 'Sports team patch'], ['c-lamb-machine', 'Fresh off the machine']],
+  pvc: [['c-typhoon', 'Training course PVC patches'], ['c-warchisora', 'Boxing brand PVC patch'], ['c-pvc-mould', 'PVC poured into the mould']]
+};
 const TYPES = [
   { k: 'embroidered', n: 'Embroidered patches', s: 'Embroidered', tag: 'Most popular', d: 'The classic. Thread stitched into twill for rich texture and a raised, premium feel that lasts for years.', best: 'Uniforms, clubs, teams, corporate', detail: 60, dur: 85, tex: 95, min: '4 to 5 mm text', finish: 'Textured, raised', pros: ['Timeless stitched look people trust', 'Tough enough for daily wear and washing'] },
   { k: 'woven', n: 'Woven patches', s: 'Woven', d: 'Fine threads woven tight for crisp small text and sharp detail in a thin, flat, lightweight finish.', best: 'Brand labels, fine logos, fashion', detail: 90, dur: 75, tex: 40, min: '2 to 3 mm text', finish: 'Flat, thin, smooth', pros: ['Captures fine lines and small lettering', 'Thin and flexible, comfortable on any garment'] },
@@ -194,7 +202,7 @@ const TYPES = [
 ];
 const TMAP = Object.fromEntries(TYPES.map(t => [t.k, t]));
 /* photographic artwork per patch or keychain type; drawn art is the fallback */
-const PHOTO = { embroidered: 'assets/art/real-lamb.webp', pvc: 'assets/ai/p-pvc.jpg', chenille: 'assets/ai/p-chenille.jpg', leather: 'assets/ai/p-leather.jpg', woven: 'assets/ai/p-woven.jpg', bullion: 'assets/ai/p-bullion.jpg', puff: 'assets/ai/p-puff.jpg', printed: 'assets/ai/p-printed.jpg', kc_pvc: 'assets/ai/kc-pvc.jpg', kc_emb: 'assets/ai/kc-emb.jpg', kc_woven: 'assets/ai/kc-woven.jpg' };
+const PHOTO = { embroidered: 'assets/real/c-bulldog.webp', pvc: 'assets/real/c-typhoon.webp', chenille: 'assets/ai/p-chenille.jpg', leather: 'assets/ai/p-leather.jpg', woven: 'assets/ai/p-woven.jpg', bullion: 'assets/ai/p-bullion.jpg', puff: 'assets/ai/p-puff.jpg', printed: 'assets/ai/p-printed.jpg', kc_pvc: 'assets/ai/kc-pvc.jpg', kc_emb: 'assets/ai/kc-emb.jpg', kc_woven: 'assets/ai/kc-woven.jpg' };
 const pic = (k, label) => `<div class="art photo" data-fallback="${k}"><img src="${PHOTO[k]}" alt="${esc(label || '')}" loading="lazy" onerror="this.parentNode.classList.remove('photo');this.parentNode.dataset.patch=this.parentNode.dataset.fallback;this.remove();window.__fillArt&&window.__fillArt(this.parentNode)"></div>`;
 const artOrPic = (k, label) => PHOTO[k] ? pic(k, label) : `<div class="art" data-patch="${k}"></div>`;
 const KEYS = [
@@ -225,11 +233,11 @@ const STEPS = [
   ['Made and inspected', 'Your patches are produced in-house and checked piece by piece.'],
   ['Delivered worldwide', 'Tracked express shipping to your door, wherever you are.']
 ];
-const STATS = [[10, '+', 'Years of patch making'], [2, 'M+', 'Patches produced'], [1500, '+', 'Brands and teams served'], [40, '+', 'Countries shipped to']];
+const STATS = [[8, '', 'Patch styles we make'], [3, '', 'Keychain styles'], [100, '%', 'Made in our own facility'], [1, ':1', 'Your own patch specialist']];
 const GALLERY = [['made-streetwear', 'Streetwear jacket patches'], ['made-clubs', 'Biker club back patches'], ['made-teams', 'Team crests and caps'], ['made-brands', 'Brand merch and hoodies'], ['made-small-business', 'Small business aprons'], ['hero-flatlay', 'Mixed patch styles'], ['eagle', 'Embroidered eagle detail'], ['heat-press', 'Heat-press application']];
 const UGC = [['c4-stitch', 'Stitching a detailed patch', 'Tajima multi-head embroidery'], ['c4-lamb', 'Finished fine-detail patch', 'Embroidered'], ['c4-backpatch', 'Large back patch', 'Embroidered, made to order'], ['c4-keychains', 'Embroidered keychain tag', 'Keychains'], ['c4-factory', 'Our embroidery line', 'Made in-house']];
-const REEL1 = [['real-lamb', 'Fine detail embroidered patch'], ['hero-flatlay', 'Mixed patch styles'], ['real-backpatch', 'Large back patch'], ['eagle', 'Embroidered eagle'], ['real-keychain', 'Embroidered keychain'], ['badge-mountain', 'Outdoor badge'], ['made-streetwear', 'Streetwear jacket'], ['real-stitch', 'On the machine']];
-const REEL2 = [['made-clubs', 'Biker club vest'], ['made-teams', 'Team jerseys and caps'], ['real-backpatch2', 'Back patch detail'], ['made-brands', 'Brand merch'], ['made-small-business', 'Small business apron'], ['heat-press', 'Heat-press application'], ['real-lamb', 'Detail close-up'], ['eagle', 'Thread detail']];
+const REEL1 = [['real/c-bulldog-sq', 'Embroidered bulldog'], ['real/c-typhoon-sq', 'PVC course patches'], ['real/c-tree-sq', 'Tree of life'], ['real/c-lamb-sq', 'Fine detail lamb'], ['real/c-sunvalley-sq', 'Sun Valley, Idaho'], ['real/c-warchisora-sq', 'PVC boxing patch'], ['real/c-eagle-sq', 'Eagle crest'], ['real/c-morelife-sq', 'Script lettering'], ['real/c-flag-sq', 'Flag patch']];
+const REEL2 = [['real/c-bigfoot-sq', 'Bigfoot rider'], ['art/real-backpatch', 'Large back patch'], ['real/c-callsign-sq', 'Call sign patch'], ['real/c-pvc-mould-sq', 'PVC in the mould'], ['real/c-hawkins-sq', 'Fire department style'], ['art/real-keychain', 'Embroidered keychain'], ['real/c-pistons-sq', 'Sports team patch'], ['real/c-lamb-machine-sq', 'Off the machine'], ['art/real-backpatch2', 'Back patch detail']];
 const FLAG = {
   US: '<svg viewBox="0 0 38 26"><rect width="38" height="26" fill="#fff"/><g fill="#b22234">' + Array.from({ length: 7 }, (_, i) => `<rect y="${i * 4}" width="38" height="2"/>`).join('') + '</g><rect width="17" height="14" fill="#3c3b6e"/><g fill="#fff">' + Array.from({ length: 12 }, (_, i) => `<circle cx="${2.5 + (i % 4) * 4}" cy="${2.5 + Math.floor(i / 4) * 4.4}" r=".8"/>`).join('') + '</g></svg>',
   CA: '<svg viewBox="0 0 38 26"><rect width="38" height="26" fill="#fff"/><rect width="9.5" height="26" fill="#d52b1e"/><rect x="28.5" width="9.5" height="26" fill="#d52b1e"/><path d="M19 5l1.4 2.8 1.6-.6-.5 3.5 2.2-1.6.5 1.4 2.3-.4-.9 2.4 1 .6-3.6 2.8.4 1.4-3.5-.5V21h-1.2v-4.2l-3.5.5.4-1.4-3.6-2.8 1-.6-.9-2.4 2.3.4.5-1.4 2.2 1.6-.5-3.5 1.6.6z" fill="#d52b1e"/></svg>',
@@ -240,11 +248,6 @@ const FLAG = {
   PK: '<svg viewBox="0 0 38 26"><rect width="38" height="26" fill="#01411c"/><rect width="9.5" height="26" fill="#fff"/><circle cx="24" cy="13" r="7" fill="#fff"/><circle cx="25.8" cy="11.6" r="6" fill="#01411c"/><path d="M28.6 7.4l.6 2.1 2.2-.1-1.8 1.3.8 2-1.8-1.3-1.7 1.3.7-2-1.8-1.3 2.2.1z" fill="#fff"/></svg>',
   WW: '<svg viewBox="0 0 38 26"><rect width="38" height="26" fill="#16161b"/><g fill="none" stroke="#ff3a3f" stroke-width="1.4"><circle cx="19" cy="13" r="9"/><path d="M10 13h18M19 4c4 3 4 15 0 18M19 4c-4 3-4 15 0 18"/></g></svg>'
 };
-const TESTIS = [
-  ['The proof came back fast and the finished PVC patches looked even better than the mockup. Our whole crew noticed the quality.', 'Alex R.', 'Outdoor gear brand, USA'],
-  ['We ordered chenille letters for the whole team. Colours matched our school perfectly and they arrived before the season started.', 'Hannah M.', 'Athletics coordinator, UK'],
-  ['Our club back patches are heavy, sharp and clean. Communication on WhatsApp made the whole process easy.', 'Daniel K.', 'Motorcycle club, Canada']
-];
 const REGIONS = [['US', 'United States', 'Express door to door'], ['CA', 'Canada', 'Tracked delivery'], ['UK', 'United Kingdom', 'Express door to door'], ['EU', 'Europe', 'All EU countries'], ['AE', 'UAE and the Gulf', 'Fast regional delivery'], ['AU', 'Australia and NZ', 'Tracked delivery'], ['PK', 'Pakistan', 'Local orders and pickup'], ['WW', 'Rest of the world', 'Ask us for a quote']];
 const WHYS = [
   ['In-house', 'Made in our own facility', 'No middlemen. Every order is digitised, stitched and finished under one roof in Pakistan.'],
@@ -293,10 +296,12 @@ const vbg = ['linear-gradient(135deg,#3a0609,#e3141b,#0b0b0d)', 'linear-gradient
 $('#ugc').innerHTML = UGC.map((u, i) => `<button type="button" class="vid real" data-vid="${i}" aria-label="Watch: ${u[1]}">
   <video class="clip" src="assets/video/${u[0]}.mp4" poster="assets/video/${u[0]}.jpg" muted loop playsinline preload="none"></video>
   <span class="expand" aria-hidden="true"></span></button>`).join('');
-$('#logos').innerHTML = Array.from({ length: 6 }, () => `<div class="logo-tile">Client logo</div>`).join('');
-$('#testis').innerHTML = TESTIS.map((t, i) => `<figure class="testi reveal" style="margin:0;transition-delay:${i * 90}ms"><div class="stars">★★★★★</div><p>${t[0]}</p><figcaption class="who"><span class="av">${t[1][0]}</span><div><b>${t[1]}</b><span>${t[2]}</span></div></figcaption></figure>`).join('');
 const regHTML = REGIONS.map(r => `<div class="region"><span class="flag fl" title="${r[1]}">${FLAG[r[0]] || r[0]}</span><div><b>${r[1]}</b><span>${r[2]}</span></div></div>`).join('');
-const reelHTML = a => [...a, ...a].map(x => `<figure class="rtile"><img src="assets/art/${x[0]}.webp" alt="" loading="lazy" width="220" height="220"><figcaption>${x[1]}</figcaption></figure>`).join('');
+const reelHTML = a => [...a, ...a].map(x => `<figure class="rtile"><img src="assets/${x[0]}.webp" alt="" loading="lazy" width="220" height="220"><figcaption>${x[1]}</figcaption></figure>`).join('');
+const workTiles = k => reelHTML(WORK[k].map(x => ['real/' + x[0] + '-sq', x[1]]));
+$('#workEmb').innerHTML = workTiles('embroidered'); $('#workPvc').innerHTML = workTiles('pvc') + workTiles('pvc');
+const ALLWORK = [...WORK.embroidered.slice(0, 11), ...WORK.pvc.slice(0, 2)];
+$('#workGrid').innerHTML = ALLWORK.map((x, i) => `<button type="button" class="wtile reveal" style="transition-delay:${(i % 4) * 60}ms" data-lb="assets/real/${x[0]}.webp" data-cap="${esc(x[1])}"><img src="assets/real/${x[0]}.webp" alt="${esc(x[1])}" loading="lazy"><span>${x[1]}</span></button>`).join('');
 $('#reel1').innerHTML = reelHTML(REEL1); $('#reel2').innerHTML = reelHTML(REEL2);
 $('#regions').innerHTML = regHTML; $('#regions2').innerHTML = regHTML;
 $('#whys').innerHTML = WHYS.map((w, i) => `<div class="whyc reveal" style="transition-delay:${(i % 3) * 80}ms"><div class="num">${w[0]}</div><h3>${w[1]}</h3><p>${w[2]}</p></div>`).join('');
@@ -314,7 +319,7 @@ $('#typeDetails').innerHTML = TYPES.map(t => `<article class="tdet" id="t-${t.k}
     <div class="meter"><span>Durability</span><i style="--w:${t.dur}%"></i></div>
     <div class="meter"><span>Texture</span><i style="--w:${t.tex}%"></i></div>
     <p style="margin-top:22px"><a class="btn btn-red" href="#quote" data-settype="${t.k}">Quote ${t.s.toLowerCase()} patches</a></p>
-  </div></article>`).join('');
+  </div></article>${WORK[t.k] ? `<div class="twork"><p class="twork-h">Recent ${t.s.toLowerCase()} work from our floor</p><div class="twork-row">${WORK[t.k].map(x => `<button type="button" class="twk" data-lb="assets/real/${x[0]}.webp" data-cap="${esc(x[1])}"><img src="assets/real/${x[0]}-sq.webp" alt="${esc(x[1])}" loading="lazy"><span>${x[1]}</span></button>`).join('')}</div></div>` : ''}`).join('');
 $('#footTypes').innerHTML = TYPES.slice(0, 6).map(t => `<li><a href="#t-${t.k}">${t.n}</a></li>`).join('') + `<li><a href="#keychains">Custom keychains</a></li>`;
 const kcard = (t, i) => `<article class="kcard reveal" id="${t.k}" style="transition-delay:${i * 90}ms">
   ${t.tag ? `<span class="tag">${t.tag}</span>` : ''}${artOrPic(t.k, t.n)}
@@ -325,6 +330,39 @@ $('#kcTypes').innerHTML = KEYS.map(kcard).join('');
 $('#kcMini').innerHTML = KEYS.map(t => `<a class="kmini" href="#${t.k}">${artOrPic(t.k, t.n)}<b>${t.s}</b></a>`).join('');
 $('#kcUses').innerHTML = KUSES.map((u, i) => `<div class="kuse reveal" style="transition-delay:${(i % 3) * 70}ms"><div class="ic">${icon(u[0])}</div><b>${u[1]}</b></div>`).join('');
 $('#stepsList3').innerHTML = stepsHTML;
+/* contact details */
+const cWa = CONTACT.whatsapp || CONTACT_SAMPLE.whatsapp, cMail = CONTACT.email || CONTACT_SAMPLE.email, cSample = !CONTACT.whatsapp || !CONTACT.email;
+const waLink = (text = '') => CONTACT.whatsapp ? `https://wa.me/${CONTACT.whatsapp.replace(/\D/g, '')}${text ? '?text=' + encodeURIComponent(text) : ''}` : '#contact';
+const mailLink = (subj = '', body = '') => CONTACT.email ? `mailto:${CONTACT.email}?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(body)}` : '#contact';
+const sampleTag = cSample ? ' <span class="sample">Sample contact details</span>' : '';
+$$('[data-contact]').forEach(el => el.innerHTML = `
+  <a class="ccard wa-card reveal" href="${waLink('Hi C4 Creations, I would like a quote for custom patches.')}" target="_blank" rel="noopener"><span class="cic">${'<svg viewBox="0 0 32 32" width="26" height="26"><path fill="#fff" d="M16 3C8.8 3 3 8.6 3 15.6c0 2.5.8 4.9 2.1 6.9L3.6 29l6.8-1.7c1.7.9 3.6 1.4 5.6 1.4 7.2 0 13-5.6 13-12.6S23.2 3 16 3zm0 23c-1.9 0-3.6-.5-5.2-1.4l-.4-.2-4 1 1-3.8-.3-.4c-1.1-1.7-1.7-3.6-1.7-5.6C5.4 9.9 10.2 5.3 16 5.3s10.6 4.6 10.6 10.3S21.8 26 16 26z"/></svg>'}</span><small>WhatsApp</small><b>${esc(cWa)}</b><span class="go">Chat with a specialist →</span></a>
+  <a class="ccard mail-card reveal" href="${mailLink('Custom patch quote')}"><span class="cic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><small>Email</small><b>${esc(cMail)}</b><span class="go">Send your artwork →</span></a>
+  <a class="ccard loc-card reveal" href="#quote"><span class="cic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><small>Where we are</small><b>${esc(CONTACT.location)}</b><span class="go">Get a free quote →</span></a>
+  ${cSample ? '<p class="csample"><span class="sample">Sample contact details</span></p>' : ''}`);
+$$('[data-contact-mini]').forEach(el => el.innerHTML = `<p>Questions first?</p><a href="${waLink()}" target="_blank" rel="noopener">WhatsApp ${esc(cWa)}</a><a href="${mailLink('Custom patch quote')}">${esc(cMail)}</a>${sampleTag}`);
+$$('[data-contact-foot]').forEach(el => el.innerHTML = `WhatsApp: ${esc(cWa)}<br>Email: ${esc(cMail)}${cSample ? '<br><span class="sample">Sample contact details</span>' : ''}`);
+if (CONTACT.whatsapp) { const w = $('#waFloat'); w.href = waLink('Hi C4 Creations, I would like a quote for custom patches.'); w.target = '_blank'; w.rel = 'noopener'; }
+$('#cform').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target, via = (e.submitter && e.submitter.dataset.via) || 'wa';
+  const el = f.elements, n = el.name.value.trim(), m = el.email.value.trim(), t = el.msg.value.trim();
+  if (!n) { $('#cErr').textContent = 'Enter your name.'; return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)) { $('#cErr').textContent = 'Enter a valid email.'; return; }
+  const body = `Hi C4 Creations, I'm ${n} (${m}).\n\n${t || 'I would like a quote for custom patches.'}`;
+  const url = via === 'mail' ? mailLink('Custom patch enquiry from ' + n, body) : waLink(body);
+  if (url === '#contact') { $('#cErr').textContent = 'Our contact details are being set up. Please check back shortly.'; return; }
+  $('#cErr').textContent = ''; window.open(url, '_blank', 'noopener');
+});
+/* lightbox for real work photos */
+const lb = $('#lightbox');
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-lb]');
+  if (b) { $('#lbImg').src = b.dataset.lb; $('#lbImg').alt = b.dataset.cap; $('#lbCap').textContent = b.dataset.cap; lb.hidden = false; return; }
+  if (e.target === lb || e.target.closest('#lbX')) lb.hidden = true;
+});
+addEventListener('keydown', e => { if (e.key === 'Escape') lb.hidden = true; });
+
 /* branded clips: play only while on screen */
 const clipIO = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting && !reduce) { const p = v.play(); if (p) p.catch(() => {}); } else v.pause(); }), { threshold: .25 }) : null;
 $$('video.clip').forEach(v => { v.muted = true; if (clipIO) clipIO.observe(v); });
@@ -433,7 +471,7 @@ addEventListener('keydown', e => {
 });
 
 /* ---------------- router ---------------- */
-const VIEWS = ['home', 'patches', 'keychains', 'industries', 'picker', 'quote', 'about'];
+const VIEWS = ['home', 'patches', 'keychains', 'industries', 'picker', 'quote', 'about', 'contact'];
 let curView = null;
 function route() {
   const h = decodeURIComponent(location.hash.slice(1));
@@ -625,8 +663,10 @@ function fnRender() {
     nav.hidden = true;
     fnBody.innerHTML = `<div class="done-box fn-step"><div class="tick"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div>
       <h2>Thanks, ${esc(Q.name.split(' ')[0])}. Your quote request is ready.</h2>
-      <p>On the live site this goes straight to the C4 Creations team, and a patch specialist replies with your price and free digital proof.</p>
-      <button type="button" class="btn btn-red" id="fnAgain">Start another quote</button></div>`;
+      <p>Send it to the C4 Creations team in one tap. A patch specialist replies with your price and free digital proof. If you added artwork files, attach them in the chat or email.</p>
+      <div class="done-btns"><a class="btn btn-red" href="${waLink(fnText())}" target="_blank" rel="noopener">Send on WhatsApp</a><a class="btn btn-ghost" href="${mailLink('Patch quote request from ' + Q.name, fnText())}">Send by email</a></div>
+      ${cSample ? '<p class="demo-note">Contact details are still being set up, so these buttons open the contact page for now.</p>' : ''}
+      <button type="button" class="btn btn-ghost" id="fnAgain" style="margin-top:14px">Start another quote</button></div>`;
   } else {
     nav.hidden = false;
     fnBody.innerHTML = `<div class="fn-step">${fnStepHTML(Q.step)}</div>`;
@@ -635,6 +675,10 @@ function fnRender() {
     if (Q.step === 6) fnFiles();
   }
   fillArt(fnBody); fnSummary();
+}
+function fnText() {
+  const size = Q.size === 'Custom' ? `${Q.w}" x ${Q.h}"` : Q.size;
+  return [`Hi C4 Creations, I'd like a quote.`, '', `Type: ${Q.type ? TMAP[Q.type].s : ''}`, `Size: ${size}`, `Quantity: ${Q.qty === 'Other' ? Q.qtyOther : Q.qty}`, `${Q.type === 'keychain' ? 'Style' : 'Backing'}: ${Q.backing}`, `Shape: ${Q.shape}`, Q.border ? `Border: ${Q.border}` : '', `Colours: ${Q.colors}`, `Deadline: ${Q.deadline === 'By a date' ? Q.date : Q.deadline}`, Q.files.length ? `Artwork: ${Q.files.length} file(s), attaching now` : Q.design ? 'Artwork: please design it for me' : '', Q.notes ? `Notes: ${Q.notes}` : '', '', `Name: ${Q.name}`, `Email: ${Q.email}`, Q.phone ? `Phone: ${Q.phone}` : '', Q.company ? `Company: ${Q.company}` : '', Q.country ? `Country: ${Q.country}` : ''].filter((l, i, a) => l !== '' || (a[i - 1] !== '' && i)).join('\n');
 }
 function fnSummary() {
   $('#sumArt').innerHTML = `<div class="art">${art(Q.type || 'embroidered')}</div>`;

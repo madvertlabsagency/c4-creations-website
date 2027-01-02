@@ -190,6 +190,7 @@ const WORK = {
   embroidered: [['c-bulldog', 'Bulldog pilot patch'], ['c-bigfoot', 'Bigfoot rider back patch'], ['c-tree', 'Tree of life patch'], ['c-lamb', 'Fine detail lamb patch'], ['c-eagle', 'Eagle crest patch'], ['c-sunvalley', 'Sun Valley, Idaho patch'], ['c-morelife', 'Script lettering patch'], ['c-flag', 'Flag patch'], ['c-callsign', 'Radio call sign patch'], ['c-hawkins', 'Fire department style patch'], ['c-pistons', 'Sports team patch'], ['c-lamb-machine', 'Fresh off the machine']],
   pvc: [['c-typhoon', 'Training course PVC patches'], ['c-warchisora', 'Boxing brand PVC patch'], ['c-pvc-mould', 'PVC poured into the mould']]
 };
+const lc = s => s.toLowerCase().replace(/\bpvc\b/g, 'PVC').replace(/\b3d\b/g, '3D');
 const TYPES = [
   { k: 'embroidered', n: 'Embroidered patches', s: 'Embroidered', tag: 'Most popular', d: 'The classic. Thread stitched into twill for rich texture and a raised, premium feel that lasts for years.', best: 'Uniforms, clubs, teams, corporate', detail: 60, dur: 85, tex: 95, min: '4 to 5 mm text', finish: 'Textured, raised', pros: ['Timeless stitched look people trust', 'Tough enough for daily wear and washing'] },
   { k: 'woven', n: 'Woven patches', s: 'Woven', d: 'Fine threads woven tight for crisp small text and sharp detail in a thin, flat, lightweight finish.', best: 'Brand labels, fine logos, fashion', detail: 90, dur: 75, tex: 40, min: '2 to 3 mm text', finish: 'Flat, thin, smooth', pros: ['Captures fine lines and small lettering', 'Thin and flexible, comfortable on any garment'] },
@@ -281,7 +282,7 @@ const BORDERS = [['circle', 'Merrow border', 'A thick wrapped edge for round, sq
 const tile = (t, i) => `<a class="type reveal" href="#t-${t.k}" style="transition-delay:${(i % 4) * 70}ms">
   ${t.tag ? `<span class="tag">${t.tag}</span>` : ''}
   ${artOrPic(t.k, t.n)}
-  <h3>${t.n}</h3><p>${t.d}</p><span class="more">Explore ${t.s.toLowerCase()}</span></a>`;
+  <h3>${t.n}</h3><p>${t.d}</p><span class="more">Explore ${lc(t.s)}</span></a>`;
 $('#typesGrid').innerHTML = TYPES.map(tile).join('');
 $('#mq').innerHTML = [...TYPES, ...TYPES].map(t => `<span>${t.n}</span>`).join('');
 const stepsHTML = STEPS.map((s, i) => `<li class="reveal" style="transition-delay:${i * 90}ms"><div class="n">${i + 1}</div><h3>${s[0]}</h3><p>${s[1]}</p></li>`).join('');
@@ -318,14 +319,14 @@ $('#typeDetails').innerHTML = TYPES.map(t => `<article class="tdet" id="t-${t.k}
     <div class="meter"><span>Fine detail</span><i style="--w:${t.detail}%"></i></div>
     <div class="meter"><span>Durability</span><i style="--w:${t.dur}%"></i></div>
     <div class="meter"><span>Texture</span><i style="--w:${t.tex}%"></i></div>
-    <p style="margin-top:22px"><a class="btn btn-red" href="#quote" data-settype="${t.k}">Quote ${t.s.toLowerCase()} patches</a></p>
-  </div></article>${WORK[t.k] ? `<div class="twork"><p class="twork-h">Recent ${t.s.toLowerCase()} work from our floor</p><div class="twork-row">${WORK[t.k].map(x => `<button type="button" class="twk" data-lb="assets/real/${x[0]}.webp" data-cap="${esc(x[1])}"><img src="assets/real/${x[0]}-sq.webp" alt="${esc(x[1])}" loading="lazy"><span>${x[1]}</span></button>`).join('')}</div></div>` : ''}`).join('');
+    <p style="margin-top:22px"><a class="btn btn-red" href="#quote" data-settype="${t.k}">Quote ${lc(t.s)} patches</a></p>
+  </div></article>${WORK[t.k] ? `<div class="twork"><p class="twork-h">Our recent ${lc(t.s)} work</p><div class="twork-row">${WORK[t.k].map(x => `<button type="button" class="twk" data-lb="assets/real/${x[0]}.webp" data-cap="${esc(x[1])}"><img src="assets/real/${x[0]}-sq.webp" alt="${esc(x[1])}" loading="lazy"><span>${x[1]}</span></button>`).join('')}</div></div>` : ''}`).join('');
 $('#footTypes').innerHTML = TYPES.slice(0, 6).map(t => `<li><a href="#t-${t.k}">${t.n}</a></li>`).join('') + `<li><a href="#keychains">Custom keychains</a></li>`;
 const kcard = (t, i) => `<article class="kcard reveal" id="${t.k}" style="transition-delay:${i * 90}ms">
   ${t.tag ? `<span class="tag">${t.tag}</span>` : ''}${artOrPic(t.k, t.n)}
   <h3>${t.n}</h3><p>${t.d}</p><ul class="pros">${t.pros.map(p => `<li>${p}</li>`).join('')}</ul>
   <span class="best">Best for: ${t.best}</span>
-  <a href="#quote" class="btn btn-red" data-settype="keychain">Quote ${t.s.toLowerCase()} keychains</a></article>`;
+  <a href="#quote" class="btn btn-red" data-settype="keychain">Quote ${lc(t.s)} keychains</a></article>`;
 $('#kcTypes').innerHTML = KEYS.map(kcard).join('');
 $('#kcMini').innerHTML = KEYS.map(t => `<a class="kmini" href="#${t.k}">${artOrPic(t.k, t.n)}<b>${t.s}</b></a>`).join('');
 $('#kcUses').innerHTML = KUSES.map((u, i) => `<div class="kuse reveal" style="transition-delay:${(i % 3) * 70}ms"><div class="ic">${icon(u[0])}</div><b>${u[1]}</b></div>`).join('');
